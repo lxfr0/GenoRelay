@@ -1,7 +1,7 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "identifier": "https://doi.org/10.5281/zenodo.25655057",
+  "identifier": "https://doi.org/10.5281/zenodo.25655056",
   "name": "GenoRelay",
   "description": "Scores cell-cell signalling routes by within-patient distinctiveness against expression-matched reference routes, and reports recurrence, distinctiveness and the coverage of the matched comparison side by side without merging them into one score.",
   "codeRepository": "https://github.com/lxfr0/GenoRelay",
@@ -62,7 +62,7 @@
       }
     }
   ],
-  "@id": "https://doi.org/10.5281/zenodo.25655057",
+  "@id": "https://doi.org/10.5281/zenodo.25655056",
   "referencePublication": {
     "@type": "ScholarlyArticle",
     "name": "GenoRelay: scoring cell-cell signalling routes by within-patient distinctiveness against expression-matched references"

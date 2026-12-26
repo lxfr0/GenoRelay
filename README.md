@@ -171,7 +171,7 @@ pytest            # 50 tests
 
 | | |
 |---|---|
-| DOI | 10.5281/zenodo.25655057 |
+| DOI | 10.5281/zenodo.25655056 |
 | Project link | https://github.com/lxfr0/GenoRelay |
 | Programming language | Python, 3.10 or newer |
 | Operating system | Platform independent; tested on Linux, macOS and Windows |
@@ -182,9 +182,9 @@ pytest            # 50 tests
 
 ## Citing
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25655057.svg)](https://doi.org/10.5281/zenodo.25655057)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25655056.svg)](https://doi.org/10.5281/zenodo.25655056)
 
-Archived at Zenodo: <https://doi.org/10.5281/zenodo.25655057>. See `CITATION.cff` for the
+Archived at Zenodo: <https://doi.org/10.5281/zenodo.25655056>. See `CITATION.cff` for the
 machine-readable citation; a DOI is minted for each release.
 
 ## Licence
