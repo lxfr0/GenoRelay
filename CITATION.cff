@@ -6,6 +6,8 @@ type: software
 version: "0.3.0"
 license: MIT
 repository-code: "https://github.com/lxfr0/GenoRelay"
+doi: "10.5281/zenodo.25655057"
+url: "https://doi.org/10.5281/zenodo.25655057"
 authors:
   - given-names: Alexander
     family-names: Rahman
