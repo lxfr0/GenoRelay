@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "genorelay"
+version = "0.3.0"
+description = "Rank cell-to-cell signals by how often they recur across patients and how distinctive they are within each patient."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Alexander Rahman" }]
+keywords = ["single-cell", "ligand-receptor", "cell-cell communication", "target prioritization"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = ["numpy>=1.24", "pandas>=2.0"]
+
+[project.optional-dependencies]
+score = ["liana>=2.0", "anndata>=0.10", "scipy>=1.10", "h5py>=3.8"]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+genorelay = "genorelay.cli:main"
+
+[project.urls]
+Source = "https://github.com/lxfr0/genorelay"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/genorelay"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

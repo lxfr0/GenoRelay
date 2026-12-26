@@ -1,0 +1,157 @@
+# GenoRelay
+
+Rank cell-to-cell signals in single-cell data by two things at once, and keep them apart:
+
+* **recurrence** — in how many patients a ligand–receptor route is detected at all;
+* **distinctiveness** — how the route's specificity score compares, *inside the same
+  patient*, against reference routes matched on how widely and how strongly their genes
+  are expressed.
+
+Ranking candidate signals by recurrence alone is common and can pick a route that is
+detected everywhere precisely because its genes are everywhere. GenoRelay reports both
+numbers side by side, with the coverage of the matched comparison and bounds for the
+patients where it could not be made, and never blends them into one score.
+
+## Install
+
+```bash
+pip install genorelay                 # ranking from an existing route table
+pip install "genorelay[score]"        # also build route tables with LIANA+
+```
+
+Python 3.10 or newer. The ranking half needs only numpy and pandas.
+
+## Quickstart
+
+The repository ships a small synthetic cohort with a known answer:
+
+```bash
+genorelay compare --routes examples/example_routes.csv \
+    --pair-a CXCL12_CXCR4 --pair-b APP_CD74
+```
+
+```json
+{
+  "patients_with_both": 30,
+  "patients_a_more_distinctive": 30,
+  "sign_test_p": 1.8626451492309570e-09,
+  "median_placement_a": 0.0,
+  "median_placement_b": 0.8780487804878049
+}
+```
+
+And the table to report:
+
+```bash
+genorelay rank --routes examples/example_routes.csv \
+    --panel CXCL12_CXCR4,APP_CD74 --out out/
+```
+
+| route | patients_detected | recurrence_rank | median_placement | specificity_position | patients_supported |
+|---|---|---|---|---|---|
+| CXCL12_CXCR4 | 30 | 1 | 0.000 | 1 of 42 | 30 |
+| APP_CD74 | 30 | 1 | 0.878 | 42 of 42 | 0 |
+
+Both routes are detected in every patient. One of them is distinctive in every patient
+and the other in none. That disagreement is the output, not a problem with it.
+
+## From Python
+
+```python
+import genorelay as gr
+
+routes = gr.load_routes("routes.csv.gz")
+routes = gr.add_placement(routes)
+
+table = gr.decision_table(routes, panel=["CXCL12_CXCR4", "APP_CD74"])
+pair  = gr.compare_pairs(routes, "CXCL12_CXCR4", "APP_CD74")
+```
+
+## Input
+
+One row per route per patient, with these columns:
+
+| column | meaning |
+|---|---|
+| `patient` | patient or donor identifier |
+| `ligand`, `receptor` | gene symbols; complex members joined by `_` |
+| `ligand_props`, `receptor_props` | fraction of cells in which each is detected |
+| `ligand_means`, `receptor_means` | mean expression of each |
+| `specificity_rank` | the score to rank on; smaller means more distinctive |
+
+LIANA+ column names (`ligand_complex`, `receptor_complex`, `pid`) are accepted and
+renamed. A row's presence means the route passed the detection rule in that patient, so
+the package counts rows as detections. Any other score column works via `--score`; pass
+`--descending` when a larger value means more distinctive.
+
+To build such a table from single-cell data, see `genorelay.score`, which wraps LIANA+
+rank aggregation one patient at a time. Patients are never pooled, because pooling lets
+the largest samples set the ranking for everyone.
+
+## What the numbers mean
+
+**Placement.** A route's `(rank - 1) / (n - 1)` among the routes that patient has, ties
+averaged. 0 is the most distinctive route in that patient, 1 the least. A patient whose
+scores are all equal gets `NaN`, not a middle value.
+
+**Matched references.** For each route in each patient, up to 20 other routes from the
+same patient, sharing neither gene with it, nearest on the four expression columns after
+dividing differences by `--props-scale` (0.20) and `--means-scale` (0.75). Panel members
+are excluded from each other's references by default, so two candidates cannot prop each
+other up.
+
+**Matched placement and support.** The share of a route's references that beat it, so 0
+means it beats all of them. A patient supports the route when it is detected there and
+its matched placement is at or below `--cutoff` (0.20). A patient where fewer than
+`--min-references` references could be matched is **unknown**, never a failure;
+`rate_low` treats every unknown as a failure and `rate_high` as a success, so the pair of
+bounds shows what the unknowns could do. Report the count, the rate, the unknowns and the
+bounds together.
+
+## What this does not do
+
+It does not show that a highly ranked route matters clinically. Nothing here was trained
+on, or tested against, treatment outcomes. In this project's own work, four pre-specified
+spatial tests of whether these rankings predict where cells sit went against the method,
+and a benchmark of approved against failed drug targets was too small to settle anything.
+Distinctiveness within a patient is what the method measures; usefulness is a separate
+question that these outputs do not answer.
+
+## Reproducibility
+
+`plans/` holds the analysis plans that governed the published runs, each with the SHA-256 digest
+and the UTC timestamp taken **before** the data it governs were opened. Check one with
+`cd plans/ctla4_treg_2026-12-26 && sha256sum -c PLAN.sha256`. One of the three plans returned an
+inconclusive primary endpoint; it is kept as written.
+
+`validation/reproduce_german_cohort.py` recomputes, from raw route tables, all thirteen headline
+numbers of the 343-patient replication, and exits non-zero if any of them has moved.
+
+## Development
+
+```bash
+git clone https://github.com/lxfr0/GenoRelay
+cd GenoRelay
+pip install -e ".[test]"
+pytest            # 50 tests
+```
+
+## Software details
+
+| | |
+|---|---|
+| Project link | https://github.com/lxfr0/GenoRelay |
+| Programming language | Python, 3.10 or newer |
+| Operating system | Platform independent; tested on Linux, macOS and Windows |
+| Dependencies | numpy >= 1.24, pandas >= 2.0; LIANA+, anndata, scipy and h5py only for the optional `score` extra |
+| Licence | MIT |
+| Restrictions for non-academic use | None. The MIT licence places no restriction on commercial or non-academic use. |
+| Machine-readable metadata | `codemeta.json` (schema.org / CodeMeta 2.0), `CITATION.cff` |
+
+## Citing
+
+See `CITATION.cff`. A Zenodo DOI is minted for each release.
+
+## Licence
+
+MIT. See `LICENSE`.

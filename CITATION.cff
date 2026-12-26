@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "GenoRelay"
+abstract: "Scores cell-cell signalling routes by within-patient distinctiveness against expression-matched reference routes."
+type: software
+version: "0.3.0"
+license: MIT
+repository-code: "https://github.com/lxfr0/GenoRelay"
+authors:
+  - given-names: Alexander
+    family-names: Rahman
+  - given-names: "Md. Tauhidul"
+    family-names: Islam
+    affiliation: "Department of Radiation Oncology, Stanford University"
