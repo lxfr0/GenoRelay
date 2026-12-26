@@ -17,9 +17,40 @@ patients where it could not be made, and never blends them into one score.
 ```bash
 pip install genorelay                 # ranking from an existing route table
 pip install "genorelay[score]"        # also build route tables with LIANA+
+pip install "genorelay[notebook]"     # also the quickstart notebook and its plot
 ```
 
 Python 3.10 or newer. The ranking half needs only numpy and pandas.
+
+### Nothing to install: run it in Docker
+
+```bash
+docker build -t genorelay .
+docker run --rm genorelay compare --routes examples/example_routes.csv \
+    --pair-a CXCL12_CXCR4 --pair-b APP_CD74
+```
+
+The image installs the package, runs the test suite while building, and ships the
+example cohort, so a successful build is itself a check that the tool works on your
+machine. To use your own data, mount the folder that holds it:
+
+```bash
+docker run --rm -v "$PWD":/data genorelay rank --routes /data/my_routes.csv \
+    --panel CXCL12_CXCR4 --out /data/decisions.csv
+```
+
+To open the notebook from the image instead:
+
+```bash
+docker run --rm -p 8888:8888 --entrypoint jupyter genorelay \
+    lab --ip 0.0.0.0 --allow-root --no-browser
+```
+
+### Five minutes, no command line
+
+[`examples/genorelay_quickstart.ipynb`](examples/genorelay_quickstart.ipynb) runs the whole
+method on the example cohort, one step per cell, and explains what each number means. It is
+stored with its outputs, so you can read it on GitHub without running anything.
 
 ## Quickstart
 

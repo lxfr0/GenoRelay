@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install ".[test]"
+      - name: Run the test suite
+        run: pytest -q
+      - name: Run the quickstart from the command line
+        run: |
+          genorelay compare --routes examples/example_routes.csv \
+            --pair-a CXCL12_CXCR4 --pair-b APP_CD74
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t genorelay:ci .
+      - name: Run the quickstart inside the image
+        run: |
+          docker run --rm genorelay:ci compare \
+            --routes examples/example_routes.csv \
+            --pair-a CXCL12_CXCR4 --pair-b APP_CD74

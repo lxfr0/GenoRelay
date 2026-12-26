@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.1 - 2026-12-26
+
+Usability only. No change to the method, to any result, or to any analysis plan.
+
+### Added
+
+- A `Dockerfile`, so the tool can be run with nothing installed beyond Docker. The image
+  installs the package and runs the 50 tests while building, so a successful build is a
+  check that it works on that machine.
+- `examples/genorelay_quickstart.ipynb`, a notebook that runs the whole method on the
+  example cohort one step per cell and explains each number. Stored with its outputs, so it
+  can be read on GitHub without running anything.
+- A `notebook` extra (`pip install "genorelay[notebook]"`) for JupyterLab and matplotlib.
+- Continuous integration: the test suite on Python 3.10 and 3.12, and a Docker image build,
+  on every push.
+
 ## 0.3.0 - 2026-12-26
 
 First packaged release. The method had existed since 2026-12-17 as analysis scripts; this
