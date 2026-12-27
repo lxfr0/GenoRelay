@@ -4,6 +4,16 @@
 Zenodo archive.*
 *Author: Alexander Rahman. Licence: MIT.*
 
+## Unreleased
+
+### Added
+
+- `plans/external_validation_2026-12-27/code/prepare_lung.py`: rebuilds the two-study lung input of the
+  external validation from the public atlas file, with checks on the file version and on the
+  expected numbers of cells, genes and counts.
+- The run guide beside it now gives the pinned atlas files, the environment, every command and the
+  expected results.
+
 ## 0.3.2 - 2026-12-27
 
 External validation plans, two corrections to the package, and corrections to the
