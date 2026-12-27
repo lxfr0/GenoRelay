@@ -32,7 +32,7 @@ metadata, are described in `examples/README.md` and below.
 | `tests/` | 50 tests, one file per module. `test_rank.py` holds the one that matters most: a patient where no fair comparison exists is *unknown*, never a failure. |
 | `examples/` | A 30-patient synthetic cohort with a planted answer, the script that builds it, and the quickstart notebook. See `examples/README.md`. |
 | `validation/` | Re-runs thirteen of the manuscript's headline numbers against the raw route table and fails if any has moved. |
-| `plans/` | The four hashed analysis plans, each hashed before its data was opened; the digests are printed in the manuscript. One file no longer matches its digest, as `plans/README.md` explains. |
+| `plans/` | The analysis plans, each written before its data was opened, with their timestamps and the SHA-256 digests printed in the manuscript. The two external validation plans are hashed together with their analysis code. |
 | `Dockerfile` | Run it with nothing installed. The build runs the tests. |
 | `.github/workflows/ci.yml` | Tests on Python 3.10 and 3.12, plus the Docker build, on every push. |
 | `pyproject.toml`, `CITATION.cff`, `codemeta.json`, `.zenodo.json` | Packaging and citation metadata. `codemeta.json` and `.zenodo.json` are JSON and cannot hold comments; both name Alexander Rahman as author and are read by Zenodo and by reference managers. |
@@ -48,9 +48,12 @@ numbers.
 ## Install
 
 ```bash
-pip install genorelay                 # ranking from an existing route table
-pip install "genorelay[score]"        # also build route tables with LIANA+
-pip install "genorelay[notebook]"     # also the quickstart notebook and its plot
+# ranking from an existing route table
+python -m pip install https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.2.zip
+# also build route tables with LIANA+
+python -m pip install "genorelay[score] @ https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.2.zip"
+# also the quickstart notebook and its plot
+python -m pip install "genorelay[notebook] @ https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.2.zip"
 ```
 
 Python 3.10 or newer. The ranking half needs only numpy and pandas.
@@ -183,10 +186,9 @@ question that these outputs do not answer.
 
 ## Reproducibility
 
-`plans/` holds the analysis plans that governed the published runs, each with the SHA-256 digest
-and the UTC timestamp taken **before** the data it governs were opened. Check one with
-`cd plans/german_replication_2026-12-25 && sha256sum -c PLAN.sha256`. Three of the four match their
-recorded digests; `plans/README.md` explains the one that does not. One plan returned an
+`plans/` holds the analysis plans that governed the published runs, each with the UTC timestamp
+taken **before** the data it governs were opened, and SHA-256 digests where offered. Check one with
+`cd plans/external_validation_2026-12-27 && sha256sum -c PLAN.sha256`. `plans/README.md` lists every plan and its digest. One plan returned an
 inconclusive primary endpoint; it is kept as written.
 
 `validation/reproduce_german_cohort.py` recomputes, from raw route tables, all thirteen headline

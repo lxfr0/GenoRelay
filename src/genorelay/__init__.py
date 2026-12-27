@@ -34,7 +34,7 @@ from .reference import matched_references, matched_placement, close_references, 
 from .rank import joint_support, decision_table, recurrence_table
 from .compare import compare_pairs, wilson_interval, sign_test
 
-__version__ = "0.3.0"
+__version__ = "0.3.2"
 
 __all__ = [
     "load_routes",

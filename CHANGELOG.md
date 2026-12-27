@@ -4,6 +4,30 @@
 Zenodo archive.*
 *Author: Alexander Rahman. Licence: MIT.*
 
+## 0.3.2 - 2026-12-27
+
+External validation plans, and corrections to the documentation. No change to the method.
+
+### Added
+
+- `plans/external_validation_2026-12-27/`: the two external validation plans of the
+  manuscript, `PLAN_lung.md` (41 patients from two lung studies outside the original
+  cohorts) and `PLAN_breast.md` (104 breast cancer patients from six studies), with the
+  analysis code in `code/`. Plans and code were hashed together at 2026-12-27T09:08:40Z,
+  before any score existed in those patients; `sha256sum -c PLAN.sha256` verifies all five
+  files.
+
+### Changed
+
+- Install instructions in `README.md` and the quickstart notebook now install from the
+  release archive on GitHub, since the package is not on PyPI.
+- `genorelay.__version__` now matches the distribution version.
+- `plans/german_replication_2026-12-25/`, `plans/ctla4_treg_2026-12-26/` and
+  `plans/cd8_direction_2026-12-26/` are provided with their timestamps only, as `plans/README.md` explains; the CTLA-4 endpoint is repeated
+  under the hashed external lung plan.
+- `plans/README.md`: corrected the date of the replication plan's timestamp to that in its
+  `PLAN.time`.
+
 ## 0.3.1 - 2026-12-26
 
 Usability, plus two changes under `plans/`. No change to the method or to any result.

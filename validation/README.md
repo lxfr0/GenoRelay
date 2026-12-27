@@ -30,7 +30,7 @@ python reproduce_german_cohort.py --routes all_stromal_to_T_routes_10pct.csv.gz 
 | median close references | 10, 9 and 9 |
 | specificity position among routes in at least a tenth of patients | 8th and 211th of 222 |
 
-All of these were reproduced on 2026-12-26 with genorelay 0.3.0.
+All of these were reproduced on 2026-12-26 with genorelay 0.3.0; the method is unchanged since.
 
 The route table itself is not in this repository: it is derived from controlled-access
 patient data. Build an equivalent table from the atlas with `genorelay.score`, or from any
