@@ -32,7 +32,7 @@ metadata, are described in `examples/README.md` and below.
 | `tests/` | 50 tests, one file per module. `test_rank.py` holds the one that matters most: a patient where no fair comparison exists is *unknown*, never a failure. |
 | `examples/` | A 30-patient synthetic cohort with a planted answer, the script that builds it, and the quickstart notebook. See `examples/README.md`. |
 | `validation/` | Re-runs thirteen of the manuscript's headline numbers against the raw route table and fails if any has moved. |
-| `plans/` | The pre-specified analysis plans, each hashed before its data was opened. **Never edited**: the digests are printed in the manuscript. |
+| `plans/` | The four hashed analysis plans, each hashed before its data was opened; the digests are printed in the manuscript. One file no longer matches its digest, as `plans/README.md` explains. |
 | `Dockerfile` | Run it with nothing installed. The build runs the tests. |
 | `.github/workflows/ci.yml` | Tests on Python 3.10 and 3.12, plus the Docker build, on every push. |
 | `pyproject.toml`, `CITATION.cff`, `codemeta.json`, `.zenodo.json` | Packaging and citation metadata. `codemeta.json` and `.zenodo.json` are JSON and cannot hold comments; both name Alexander Rahman as author and are read by Zenodo and by reference managers. |
@@ -185,7 +185,8 @@ question that these outputs do not answer.
 
 `plans/` holds the analysis plans that governed the published runs, each with the SHA-256 digest
 and the UTC timestamp taken **before** the data it governs were opened. Check one with
-`cd plans/ctla4_treg_2026-12-26 && sha256sum -c PLAN.sha256`. One of the three plans returned an
+`cd plans/german_replication_2026-12-25 && sha256sum -c PLAN.sha256`. Three of the four match their
+recorded digests; `plans/README.md` explains the one that does not. One plan returned an
 inconclusive primary endpoint; it is kept as written.
 
 `validation/reproduce_german_cohort.py` recomputes, from raw route tables, all thirteen headline

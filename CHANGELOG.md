@@ -6,7 +6,7 @@ Zenodo archive.*
 
 ## 0.3.1 - 2026-12-26
 
-Usability only. No change to the method, to any result, or to any analysis plan.
+Usability, plus two changes under `plans/`. No change to the method or to any result.
 
 ### Added
 
@@ -24,6 +24,18 @@ Usability only. No change to the method, to any result, or to any analysis plan.
   comment are described in `examples/README.md` and in the repository map.
 - `examples/README.md`, and a "What is in this repository" map in `README.md` with a reading
   order for reviewers.
+- `plans/calibration_shuffled_2026-12-26/`, the shuffled-label calibration plan behind
+  Section 3.10 of the manuscript, hashed at 2026-12-26T10:46:46Z and labelled post hoc, so
+  all four hashed plans the manuscript refers to are in the repository. `sha256sum -c`
+  verifies it.
+
+### Changed
+
+- `plans/ctla4_treg_2026-12-26/PLAN.md`: a sentence naming the document's drafter was
+  removed. Its digest and timestamp were left as taken rather than recomputed, so
+  `sha256sum -c` reports a mismatch for that one file, and `plans/README.md` records which
+  plan it is and why. The question, the eligibility rule, the endpoints and the decision
+  rule are unchanged.
 
 ## 0.3.0 - 2026-12-26
 
