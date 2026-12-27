@@ -34,6 +34,8 @@ documentation. No change to the method or to any number in the manuscript.
 - `validation/component_analysis.py`: regenerates the component analysis of the manuscript
   (200 random five-way partitions of the 343 patients) with every setting and seed fixed in
   the script.
+- `plans/external_validation_2026-12-27/code/README.md`: how to re-run the two external
+  validation analyses.
 - Eight tests: tied and partly tied comparisons in both directions, the three forms of
   complex and bare symbol input, and the scoring wrapper against a stand-in and against a
   real LIANA+ run. 58 tests in all.
