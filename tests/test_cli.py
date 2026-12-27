@@ -1,3 +1,20 @@
+"""Tests for cli.py: the two commands, run as a user runs them.
+
+Purpose
+    Runs the installed commands in a subprocess and checks the files they write, including
+    that rank records its parameters in settings.json so a table can be traced back to its
+    run.
+
+Inputs
+    A temporary directory and the example route table.
+
+Outputs
+    pytest results. 5 tests.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
+
 import json
 import subprocess
 import sys

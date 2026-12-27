@@ -1,3 +1,13 @@
+# CITATION.cff
+#
+# Purpose : machine-readable citation metadata. GitHub reads this file to produce the
+#           "Cite this repository" button, and reference managers read it directly.
+# Inputs  : none; edited by hand when the version or the DOI changes.
+# Outputs : the citation GitHub and Zenodo present for this software.
+#
+# Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+# Author: Alexander Rahman. Licence: MIT.
+
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "GenoRelay"

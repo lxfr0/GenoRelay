@@ -1,24 +1,31 @@
-"""GenoRelay: rank cell-to-cell signals by recurrence and by within-patient distinctiveness.
+"""GenoRelay: rank cell-cell signalling routes by recurrence and by within-patient
+distinctiveness, and keep the two apart.
 
-The package separates two quantities that are often blended into one score:
+Purpose
+    The package entry point. It re-exports everything a user needs, so that
+    ``import genorelay as gr`` is enough for the whole workflow, and it defines the
+    package version.
 
-* **recurrence** - in how many patients a ligand-receptor route is detected at all;
-* **distinctiveness** - how a route's specificity score compares, inside the same patient,
-  with reference routes matched on detection and expression.
+    Two quantities are kept separate throughout and are never blended into one score:
+    recurrence, meaning in how many patients a route is detected at all, and
+    distinctiveness, meaning how a route's specificity score compares, inside the same
+    patient, with reference routes matched on how widely and how strongly their own genes
+    are expressed.
 
-They are reported side by side with their coverage, never combined, because the project's
-own results show they order candidates differently and measure different things.
+Inputs
+    Nothing. This module only imports and re-exports.
 
-Typical use::
+Outputs
+    The public names: load_routes, prepare_routes, route_key, add_placement,
+    detection_table, recurrence_table, joint_support, decision_table, matched_references,
+    close_references, matched_placement, MatchScales, compare_pairs, sign_test,
+    wilson_interval, REQUIRED_COLUMNS.
 
-    import genorelay as gr
+Read next
+    placement.py for the core measure, reference.py for the control it is judged against.
 
-    routes = gr.load_routes("routes.csv.gz")          # one row per patient and route
-    routes = gr.add_placement(routes)                 # within-patient placement
-    table  = gr.decision_table(routes, panel=["CXCL12_CXCR4", "APP_CD74"])
-    pair   = gr.compare_pairs(routes, "CXCL12_CXCR4", "APP_CD74")
-
-Nothing here establishes that a highly ranked route matters for treatment.
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
 """
 
 from .io import load_routes, route_key, REQUIRED_COLUMNS

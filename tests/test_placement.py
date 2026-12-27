@@ -1,3 +1,20 @@
+"""Tests for placement.py: the within-patient measure.
+
+Purpose
+    Checks the ends of the scale, that ties are averaged, that the direction can be
+    reversed, and that a patient whose scores carry no ordering returns a missing value
+    rather than a middle one.
+
+Inputs
+    Frames built in the test file, with placements computed by hand for comparison.
+
+Outputs
+    pytest results. 7 tests.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
+
 import numpy as np
 import pandas as pd
 

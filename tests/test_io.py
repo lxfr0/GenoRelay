@@ -1,3 +1,20 @@
+"""Tests for io.py: reading and validating a route table.
+
+Purpose
+    Checks that a bad table is rejected with a message that names the problem, and that
+    LIANA+ column names and complex columns are handled, including the case where two
+    receptor complexes share a member and would otherwise collide into one route.
+
+Inputs
+    Frames built in the test file.
+
+Outputs
+    pytest results. 7 tests.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
+
 import pandas as pd
 import pytest
 

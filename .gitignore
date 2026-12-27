@@ -1,3 +1,8 @@
+# .gitignore
+#
+# Purpose : keeps build artefacts, caches and virtual environments out of the repository.
+# Author  : Alexander Rahman. Licence: MIT.
+
 __pycache__/
 *.py[cod]
 *.egg-info/

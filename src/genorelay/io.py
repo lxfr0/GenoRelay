@@ -1,4 +1,25 @@
-"""Reading and validating per-patient route tables."""
+"""Read a per-patient route table and check that it can be used.
+
+Purpose
+    The single door into the package. Every other module assumes a frame that has been
+    through ``prepare_routes``, so that no later function has to re-check its input.
+
+Inputs
+    A delimited text file, or an in-memory ``pandas.DataFrame``, with one row per route
+    per patient and these columns: ``patient``, ``ligand``, ``receptor``,
+    ``ligand_props``, ``receptor_props``, ``ligand_means``, ``receptor_means`` and a
+    specificity score, by default ``specificity_rank``. LIANA+ column names are accepted
+    and renamed; where a complex column is present it wins over the bare gene symbol,
+    because two receptor complexes can share a member and would otherwise collide.
+
+Outputs
+    A validated frame with a ``route`` column added, which is the ligand and receptor
+    joined by an underscore and is the key every other module ranks on. A missing column
+    or a route repeated within one patient raises, naming the column or the route.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
 
 from __future__ import annotations
 

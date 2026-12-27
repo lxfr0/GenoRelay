@@ -1,4 +1,24 @@
-"""Command-line interface: ``genorelay rank`` and ``genorelay compare``."""
+"""Command line: ``genorelay rank`` and ``genorelay compare``.
+
+Purpose
+    The whole workflow without writing Python, for users who want to run the method on a
+    route table they already have.
+
+Inputs
+    ``genorelay rank --routes ROUTES.csv --panel A_B[,C_D|panel.txt] [--out OUT.csv]``
+    and ``genorelay compare --routes ROUTES.csv --pair-a A_B --pair-b C_D``. Both accept
+    ``--score``, ``--descending``, ``--min-patients``, ``--references`` and the matching
+    scales.
+
+Outputs
+    ``rank`` writes the decision table as CSV, or prints it, and alongside it a
+    ``settings.json`` recording every parameter used, so that a table can always be traced
+    back to the run that produced it. ``compare`` prints the paired comparison as JSON.
+    Exit status 0 on success, non-zero with a message on a bad input.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
 
 from __future__ import annotations
 

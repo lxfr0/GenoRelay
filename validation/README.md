@@ -1,5 +1,9 @@
 # Reproducing the German lung cohort result
 
+*How to re-run the check that this package still reproduces the 343-patient result
+reported in the manuscript.*
+*Author: Alexander Rahman. Licence: MIT.*
+
 `reproduce_german_cohort.py` checks that this package returns the same numbers as the
 one-off analysis scripts it replaces, on 343 patients of the LuCaS+ lung atlas
 (Zenodo record 22755373).

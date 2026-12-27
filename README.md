@@ -1,5 +1,7 @@
 # GenoRelay
 
+*Author: Alexander Rahman. Licence: MIT. Archived at Zenodo, DOI 10.5281/zenodo.25655056.*
+
 Rank cell-to-cell signals in single-cell data by two things at once, and keep them apart:
 
 * **recurrence** — in how many patients a ligand–receptor route is detected at all;
@@ -11,6 +13,37 @@ Ranking candidate signals by recurrence alone is common and can pick a route tha
 detected everywhere precisely because its genes are everywhere. GenoRelay reports both
 numbers side by side, with the coverage of the matched comparison and bounds for the
 patients where it could not be made, and never blends them into one score.
+
+## What is in this repository
+
+Every file carries a header saying what it is for, what it takes and what it produces. The
+two data files that cannot carry a comment, `examples/example_routes.csv` and the JSON
+metadata, are described in `examples/README.md` and below.
+
+| Path | What it is |
+|---|---|
+| `src/genorelay/io.py` | Reads and validates a route table. The single door into the package. |
+| `src/genorelay/placement.py` | **The core measure.** Where a route sits among the other routes of the same patient. |
+| `src/genorelay/reference.py` | **The control.** The 20 expression-matched reference routes a route is judged against. |
+| `src/genorelay/rank.py` | Builds the decision table: recurrence, distinctiveness and matched support side by side. |
+| `src/genorelay/compare.py` | Paired within-patient comparison of two routes, with a sign test and a Wilson interval. |
+| `src/genorelay/cli.py` | The `genorelay rank` and `genorelay compare` commands. |
+| `src/genorelay/score.py` | Optional. Builds a route table from an AnnData with LIANA+. Not imported by the rest. |
+| `tests/` | 50 tests, one file per module. `test_rank.py` holds the one that matters most: a patient where no fair comparison exists is *unknown*, never a failure. |
+| `examples/` | A 30-patient synthetic cohort with a planted answer, the script that builds it, and the quickstart notebook. See `examples/README.md`. |
+| `validation/` | Re-runs thirteen of the manuscript's headline numbers against the raw route table and fails if any has moved. |
+| `plans/` | The pre-specified analysis plans, each hashed before its data was opened. **Never edited**: the digests are printed in the manuscript. |
+| `Dockerfile` | Run it with nothing installed. The build runs the tests. |
+| `.github/workflows/ci.yml` | Tests on Python 3.10 and 3.12, plus the Docker build, on every push. |
+| `pyproject.toml`, `CITATION.cff`, `codemeta.json`, `.zenodo.json` | Packaging and citation metadata. `codemeta.json` and `.zenodo.json` are JSON and cannot hold comments; both name Alexander Rahman as author and are read by Zenodo and by reference managers. |
+
+### If you are reviewing this
+
+Read in this order: this file, then `examples/genorelay_quickstart.ipynb` for what the
+method does on data with a known answer, then `src/genorelay/placement.py` and
+`src/genorelay/reference.py`, which are the measure and its control. `plans/` holds the
+pre-specified analysis plans and `validation/` the script that regenerates the published
+numbers.
 
 ## Install
 

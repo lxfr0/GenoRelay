@@ -1,3 +1,20 @@
+"""Tests for rank.py: the decision table.
+
+Purpose
+    Checks that recurrence and distinctiveness are allowed to disagree, that the two
+    planted routes of the example cohort are separated, and above all that a patient where
+    no fair comparison could be built is counted as unknown and never as a failure.
+
+Inputs
+    Frames built in the test file, including the planted pair.
+
+Outputs
+    pytest results. 9 tests.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
+
 import numpy as np
 import pandas as pd
 import pytest

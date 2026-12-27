@@ -1,9 +1,31 @@
-"""Matched reference routes: the within-patient control this package exists for.
+"""Matched reference routes: the within-patient control the package exists for.
 
-A route can look distinctive simply because its two genes are widely expressed. To guard
-against that, every route is compared with reference routes **from the same patient**,
-chosen to resemble it in how widely and how strongly their genes are expressed, and
-sharing neither gene with it.
+Purpose
+    A route can look distinctive merely because its two genes are widely expressed.
+    Every route is therefore compared with reference routes drawn from the same patient,
+    chosen to resemble it in how widely (``*_props``) and how strongly (``*_means``) their
+    genes are expressed, and sharing neither gene with it.
+
+Inputs
+    One patient's rows, the route to judge, the number of references to draw, by default
+    20, the scales that set how much a difference in each matching column counts, and
+    optionally a set of routes to exclude. Panel candidates are excluded from each other's
+    reference sets, so that two routes under test cannot validate one another.
+
+Outputs
+    ``matched_references`` returns the chosen reference rows. ``matched_placement``
+    returns the share of them that are more distinctive than the route, with ties at half
+    credit, so a value of 0 means the route beat every reference. ``close_references``
+    counts how many of the references are genuinely close on every matching column, which
+    is how the package reports when no fair comparison could be built.
+
+Note
+    Because panel members are excluded, a route's matched support depends on what was
+    nominated alongside it. Score a route alone and inside a panel and the two numbers can
+    differ; state which you used.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
 """
 
 from __future__ import annotations

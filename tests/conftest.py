@@ -1,3 +1,20 @@
+"""Shared fixtures for the test suite.
+
+Purpose
+    Puts src/ on the import path when the tests are run from a checkout, and builds the
+    small frames the tests share, so that each test file states only what is particular
+    to it.
+
+Inputs
+    Nothing; the frames are constructed in memory.
+
+Outputs
+    pytest fixtures used across the test modules.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
+
 import sys
 from pathlib import Path
 

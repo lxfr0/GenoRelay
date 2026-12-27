@@ -1,4 +1,22 @@
-"""Paired within-patient comparison of two routes."""
+"""Paired within-patient comparison of two nominated routes.
+
+Purpose
+    When the question is whether route A is more distinctive than route B, this compares
+    them inside each patient that carries both, so that differences between patients
+    cannot drive the result.
+
+Inputs
+    A prepared route table with placement added, and the two route keys.
+
+Outputs
+    A dictionary: how many patients carry both routes, in how many A is the more
+    distinctive, how many ties, the fraction with a Wilson 95% interval, an exact
+    two-sided sign test p-value, and each route's median placement. ``wilson_interval``
+    and ``sign_test`` are exposed separately and are exact at zero and full counts.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
 
 from __future__ import annotations
 

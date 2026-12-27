@@ -1,3 +1,14 @@
+# .github/workflows/ci.yml
+#
+# Purpose : continuous integration. Proves on every push that the package installs and
+#           passes its tests on more than one Python, and that the Docker image builds and
+#           runs the quickstart.
+# Inputs  : a push to main, a pull request, or a manual run.
+# Outputs : the pass or fail mark shown on the repository page, under Actions.
+#
+# Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+# Author: Alexander Rahman. Licence: MIT.
+
 name: tests
 
 on:

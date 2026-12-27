@@ -1,3 +1,20 @@
+"""Tests for compare.py: the paired comparison and its statistics.
+
+Purpose
+    Checks the Wilson interval against a published value, its symmetry, and its exact
+    behaviour at zero and full counts; the sign test against hand-computed values; and the
+    paired comparison on patients carrying one route only.
+
+Inputs
+    Frames and counts built in the test file.
+
+Outputs
+    pytest results. 9 tests.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
+
 import numpy as np
 import pandas as pd
 import pytest

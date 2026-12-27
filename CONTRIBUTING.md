@@ -1,5 +1,9 @@
 # Contributing
 
+*How to run the tests, and the design rules this package will not break. Read this before
+proposing a change.*
+*Author: Alexander Rahman. Licence: MIT.*
+
 ## Running the tests
 
 ```bash

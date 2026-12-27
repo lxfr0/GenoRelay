@@ -1,7 +1,22 @@
-"""Optional: produce a route table from single-cell data with LIANA+.
+"""Optional: build a route table from single-cell data with LIANA+.
 
-Needs the extra dependencies: ``pip install "genorelay[score]"``. The rest of the package
-works on an existing route table and does not import this module.
+Purpose
+    Covers the step before the rest of the package, for users who start from an AnnData
+    object rather than a route table. It is optional on purpose: the ranking half of
+    GenoRelay has no heavy dependencies and never imports this module.
+
+Inputs
+    An ``AnnData`` with raw counts, a column naming the patient, a column naming the cell
+    type, and the sender and receiver cell types. Requires the extra dependencies:
+    ``pip install "genorelay[score]"``.
+
+Outputs
+    A route table in the form io.py expects. Each patient is scored on its own and never
+    pooled, counts are scaled to 10,000 per cell then log1p transformed, and the LIANA+
+    settings used are returned alongside so they can be recorded.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
 """
 
 from __future__ import annotations

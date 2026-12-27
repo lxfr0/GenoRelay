@@ -1,5 +1,9 @@
 # Changelog
 
+*What changed in each release, newest first. Versions follow the release tags and the
+Zenodo archive.*
+*Author: Alexander Rahman. Licence: MIT.*
+
 ## 0.3.1 - 2026-12-26
 
 Usability only. No change to the method, to any result, or to any analysis plan.
@@ -15,6 +19,11 @@ Usability only. No change to the method, to any result, or to any analysis plan.
 - A `notebook` extra (`pip install "genorelay[notebook]"`) for JupyterLab and matplotlib.
 - Continuous integration: the test suite on Python 3.10 and 3.12, and a Docker image build,
   on every push.
+- A header at the top of every file saying what it is for, what it takes and what it
+  produces, and naming the author. The two data and metadata files that cannot carry a
+  comment are described in `examples/README.md` and in the repository map.
+- `examples/README.md`, and a "What is in this repository" map in `README.md` with a reading
+  order for reviewers.
 
 ## 0.3.0 - 2026-12-26
 

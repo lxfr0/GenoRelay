@@ -1,3 +1,9 @@
+# .dockerignore
+#
+# Purpose : keeps version-control and build artefacts out of the Docker build context, so
+#           the image holds only what is needed to run and test the package.
+# Author  : Alexander Rahman. Licence: MIT.
+
 .git
 .github
 **/__pycache__

@@ -1,13 +1,26 @@
-"""Build the small synthetic cohort shipped in examples/example_routes.csv.
+"""Build the synthetic cohort shipped as examples/example_routes.csv.
 
-Two routes are planted with a known answer so the example has something to show:
+Purpose
+    Gives the package an example with a known right answer, so that the quickstart, the
+    tests and a first-time reader all have something to run against without needing
+    patient data.
 
-* ``CXCL12_CXCR4`` is given a good specificity score in every patient, and its genes are
-  detected in a middling fraction of cells, so matched references can be found for it;
-* ``APP_CD74`` is detected in every patient and in a large fraction of cells, but its
-  specificity score is poor, so it should lose the paired comparison in every patient.
+Inputs
+    Nothing but its own constants: 30 patients, 42 routes, random seed 20261226, so the
+    file it writes is reproducible byte for byte.
 
-Everything else is filler drawn from a fixed seed. Nothing here is real data.
+Outputs
+    examples/example_routes.csv. Two routes are planted. ``CXCL12_CXCR4`` is given a good
+    specificity score in every patient while its genes sit in a middling fraction of
+    cells, so matched references exist for it. ``APP_CD74`` is detected everywhere and is
+    given a poor specificity score, so recurrence and distinctiveness disagree about it,
+    which is the behaviour the package exists to expose.
+
+Usage
+    python examples/make_example.py
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
 """
 
 import numpy as np

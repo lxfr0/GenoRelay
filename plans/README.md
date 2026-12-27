@@ -1,5 +1,10 @@
 # Pre-specified analysis plans
 
+*The analysis plans, each written and hashed before the data it governs was opened. These
+files are evidence and are never edited: their SHA-256 digests are printed in the
+manuscript and can be checked with `sha256sum -c PLAN.sha256`.*
+*Author: Alexander Rahman. Licence: MIT.*
+
 Each directory holds one analysis plan exactly as it was written **before** the data it governs
 were opened, together with its SHA-256 digest and the UTC timestamp at which the digest was taken.
 

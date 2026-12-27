@@ -1,14 +1,25 @@
-"""Check that genorelay reproduces the German lung cohort result of 2026-12-26.
+"""Check that genorelay still reproduces the 343-patient German cohort result.
 
-usage:
-    python reproduce_german_cohort.py --routes ROUTES.csv.gz --patients PATIENTS.csv
+Purpose
+    Guards the numbers reported in the manuscript. It recomputes thirteen of them from the
+    raw route table and fails if any has moved, so that a change to the package cannot
+    silently change a published result.
 
-ROUTES is a per-patient route table of stromal-to-T-cell routes (LIANA+ rank-aggregation
-output is accepted as written). PATIENTS is a table indexed by patient id with an
-``Entity`` column holding the histology, used only to select the adenocarcinoma subset.
+Inputs
+    --routes ROUTES.csv.gz, the per-patient stromal-to-T-cell route table produced by
+    LIANA+ rank aggregation on the LuCaS+ atlas, and --patients PATIENTS.csv, the patient
+    table giving histology and hospital. Neither file is redistributed here; both are
+    rebuilt from public data as the manuscript's data availability section describes.
 
-Every expected value is listed in validation/README.md. The script exits non-zero if any
-of them has moved.
+Outputs
+    One line per check on standard output, each marked OK or FAILED with the expected and
+    the observed value, and exit status 0 only if all thirteen pass.
+
+Usage
+    python validation/reproduce_german_cohort.py --routes ROUTES.csv.gz --patients PATIENTS.csv
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
 """
 
 from __future__ import annotations

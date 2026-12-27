@@ -1,4 +1,26 @@
-"""Within-patient placement of a route among that patient's other routes."""
+"""Placement: where a route sits among the other routes of the same patient.
+
+Purpose
+    The core measure of the package. Placement is a route's rank among every route scored
+    in that same patient, rescaled to run from 0 to 1, with ties averaged. Because it is
+    computed inside one patient it is unaffected by that patient's cell count, sequencing
+    depth or batch.
+
+Inputs
+    A prepared route table from io.py, the name of the score column, and whether a low
+    score means more distinctive, which is true for LIANA+ specificity ranks.
+
+Outputs
+    ``add_placement`` returns the frame with one new column, by default
+    ``specificity_rank_placement``: 0 is the most distinctive route in that patient and 1
+    the least. A patient whose scores carry no ordering gets a missing value rather than a
+    middle one, so that it can be excluded rather than silently counted as average.
+    ``detection_table`` returns, per route, the number and fraction of patients detecting
+    it.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
 
 from __future__ import annotations
 

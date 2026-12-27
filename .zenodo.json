@@ -4,10 +4,28 @@
   "license": "MIT",
   "upload_type": "software",
   "access_right": "open",
-  "version": "0.3.0",
-  "keywords": ["cell-cell communication", "ligand-receptor", "single-cell RNA sequencing", "target prioritization", "immunology"],
+  "version": "0.3.1",
+  "keywords": [
+    "cell-cell communication",
+    "ligand-receptor",
+    "single-cell RNA sequencing",
+    "target prioritization",
+    "immunology"
+  ],
   "creators": [
-    { "name": "Rahman, Alexander" },
-    { "name": "Islam, Md. Tauhidul", "affiliation": "Department of Radiation Oncology, Stanford University" }
+    {
+      "name": "Rahman, Alexander"
+    },
+    {
+      "name": "Islam, Md. Tauhidul",
+      "affiliation": "Department of Radiation Oncology, Stanford University"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/lxfr0/GenoRelay",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
   ]
 }

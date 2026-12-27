@@ -1,3 +1,21 @@
+"""Tests for reference.py: the matched control.
+
+Purpose
+    Checks that references never share a gene with the route they judge, including through
+    complex members, that they really are the nearest rows on the matching columns, that
+    panel members are kept out of each other's reference sets, and that ties take half
+    credit.
+
+Inputs
+    Frames built in the test file with references placed at known distances.
+
+Outputs
+    pytest results. 10 tests.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
+
 import numpy as np
 import pandas as pd
 

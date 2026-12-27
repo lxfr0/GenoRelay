@@ -1,3 +1,15 @@
+# pyproject.toml
+#
+# Purpose : packaging and dependency metadata for genorelay. Defines the package name and
+#           version, the minimum Python, the two runtime dependencies of the ranking half,
+#           the optional extras (score, test, notebook), the genorelay console command and
+#           the pytest settings.
+# Inputs  : read by pip, hatchling and pytest. Not imported at run time.
+# Outputs : an installable wheel and sdist, and the genorelay entry point.
+#
+# Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+# Author: Alexander Rahman. Licence: MIT.
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

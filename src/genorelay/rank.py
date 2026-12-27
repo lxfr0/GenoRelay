@@ -1,4 +1,31 @@
-"""Putting recurrence, distinctiveness and matched support side by side."""
+"""Put recurrence, distinctiveness and matched support side by side.
+
+Purpose
+    Builds the table a user reports. The three columns answer different questions and are
+    allowed to disagree; collapsing them into one score would hide exactly the
+    disagreement the package is for.
+
+Inputs
+    A prepared route table with placement already added, a panel of candidate routes, the
+    score column and its direction, and ``min_patients``, which sets the set of routes a
+    specificity position is counted against.
+
+Outputs
+    ``recurrence_table`` gives per-route detection counts, recurrence rank, median
+    placement and specificity position. ``joint_support`` gives, per panel route, the
+    number of patients in which it is both detected and more distinctive than at least
+    four fifths of its matched references, the number where too few comparable references
+    existed to decide, and bounds that treat those unknowns both ways.
+    ``decision_table`` joins the two.
+
+Note
+    ``min_patients`` changes both the specificity position and ``routes_compared``, so
+    report the value used: a route can be 8th of the 222 routes seen in at least a tenth
+    of patients and 11th of all 529.
+
+Part of GenoRelay, https://github.com/lxfr0/GenoRelay
+Author: Alexander Rahman. Licence: MIT.
+"""
 
 from __future__ import annotations
 
