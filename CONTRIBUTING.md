@@ -11,7 +11,7 @@ pip install -e ".[test]"
 pytest
 ```
 
-All 50 tests run in a few seconds and need no data beyond `examples/example_routes.csv`,
+All 58 tests run in a few seconds and need no data beyond `examples/example_routes.csv`,
 which `examples/make_example.py` regenerates deterministically from a fixed seed.
 
 ## What a change needs

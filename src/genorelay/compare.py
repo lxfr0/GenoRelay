@@ -10,9 +10,13 @@ Inputs
 
 Outputs
     A dictionary: how many patients carry both routes, in how many A is the more
-    distinctive, how many ties, the fraction with a Wilson 95% interval, an exact
-    two-sided sign test p-value, and each route's median placement. ``wilson_interval``
-    and ``sign_test`` are exposed separately and are exact at zero and full counts.
+    distinctive, in how many B is, how many ties, the fraction of all paired patients in
+    which A is the more distinctive with a Wilson 95% interval, an exact two-sided sign
+    test p-value, and each route's median placement. The sign test uses the informative
+    pairs only, that is wins and losses; tied patients are counted and reported but carry
+    no information about direction, and a comparison in which every patient is tied
+    returns no p-value. ``wilson_interval`` and ``sign_test`` are exposed separately and
+    are exact at zero and full counts.
 
 Part of GenoRelay, https://github.com/lxfr0/GenoRelay
 Author: Alexander Rahman. Licence: MIT.
@@ -48,8 +52,10 @@ def wilson_interval(successes: int, total: int, z: float = 1.959963984540054) ->
 def sign_test(successes: int, total: int) -> float:
     """Two-sided exact sign-test p-value against a fair coin.
 
+    ``total`` is the number of informative pairs, wins plus losses, with ties left out.
     Computed exactly, because with every patient agreeing the normal approximation is
-    meaningless and the exact value is the honest one to report.
+    meaningless and the exact value is the honest one to report. Returns ``nan`` when
+    there is no informative pair.
     """
     if total <= 0:
         return float("nan")
@@ -66,9 +72,11 @@ def compare_pairs(
 ) -> dict[str, object]:
     """Compare two routes patient by patient, counting only patients carrying both.
 
-    Returns the count, the exact sign-test p-value, a Wilson interval and the two median
-    placements. Restricting to patients that carry both routes is what makes this paired:
-    an unpaired comparison would confound the result with which patients detect which route.
+    Returns the counts of wins, losses and ties, the exact sign-test p-value over wins
+    and losses, a Wilson interval for the share of all paired patients in which A is the
+    more distinctive, and the two median placements. Restricting to patients that carry
+    both routes is what makes this paired: an unpaired comparison would confound the
+    result with which patients detect which route.
     """
     placed = routes if f"{score}_placement" in routes.columns else add_placement(
         routes, score=score, ascending=ascending
@@ -84,18 +92,21 @@ def compare_pairs(
     both = wide[[route_a, route_b]].dropna()
     n = int(len(both))
     wins = int((both[route_a] < both[route_b]).sum())
-    ties = int((both[route_a] == both[route_b]).sum())
+    losses = int((both[route_a] > both[route_b]).sum())
+    ties = n - wins - losses
     low, high = wilson_interval(wins, n)
     return {
         "route_a": route_a,
         "route_b": route_b,
         "patients_with_both": n,
         "patients_a_more_distinctive": wins,
+        "patients_b_more_distinctive": losses,
         "patients_tied": ties,
+        "informative_pairs": wins + losses,
         "fraction": wins / n if n else float("nan"),
         "wilson_low": low,
         "wilson_high": high,
-        "sign_test_p": sign_test(wins, n),
+        "sign_test_p": sign_test(wins, wins + losses),
         "median_placement_a": float(both[route_a].median()) if n else float("nan"),
         "median_placement_b": float(both[route_b].median()) if n else float("nan"),
         "patients_with_a_only": int(wide[route_a].notna().sum() - n),

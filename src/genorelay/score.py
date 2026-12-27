@@ -26,6 +26,8 @@ from collections.abc import Sequence
 import numpy as np
 import pandas as pd
 
+from .io import resolve_complex_columns
+
 #: Defaults used by the lung analyses. Changing any of these changes the numbers.
 DEFAULTS = {
     "resource_name": "consensus",
@@ -86,7 +88,7 @@ def score_patient(
         frame = frame.loc[frame["source"].eq(source)]
     if target is not None:
         frame = frame.loc[frame["target"].eq(target)]
-    frame = frame.rename(columns={"ligand_complex": "ligand", "receptor_complex": "receptor"})
+    frame = resolve_complex_columns(frame)
     frame.insert(0, "patient", patient)
     return frame.reset_index(drop=True)
 

@@ -78,15 +78,31 @@ def load_routes(path: str | Path, sep: str | None = None) -> pd.DataFrame:
     return prepare_routes(read)
 
 
-def prepare_routes(frame: pd.DataFrame) -> pd.DataFrame:
-    """Rename known aliases, validate, and add the ``route`` column."""
+def resolve_complex_columns(frame: pd.DataFrame) -> pd.DataFrame:
+    """Make ``ligand`` and ``receptor`` hold the complex, whatever the input carried.
+
+    Three inputs are handled: bare symbol columns only (left as they are), complex columns
+    only (renamed), and both (the complex becomes ``ligand`` / ``receptor`` and the bare
+    symbol is kept as ``ligand_member`` / ``receptor_member``). Applying it to a frame it
+    has already converted changes nothing, so it is safe to call more than once.
+    """
     out = frame.copy()
     for complex_column, bare in COMPLEX_COLUMNS.items():
         if complex_column not in out.columns:
             continue
         if bare in out.columns:
-            out = out.rename(columns={bare: f"{bare}_member"})
+            member = f"{bare}_member"
+            if member in out.columns:
+                out = out.drop(columns=[bare])
+            else:
+                out = out.rename(columns={bare: member})
         out = out.rename(columns={complex_column: bare})
+    return out
+
+
+def prepare_routes(frame: pd.DataFrame) -> pd.DataFrame:
+    """Rename known aliases, validate, and add the ``route`` column."""
+    out = resolve_complex_columns(frame)
     renames = {
         k: v for k, v in LIANA_ALIASES.items() if k in out.columns and v not in out.columns
     }

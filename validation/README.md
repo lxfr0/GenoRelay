@@ -35,3 +35,35 @@ All of these were reproduced on 2026-12-26 with genorelay 0.3.0; the method is u
 The route table itself is not in this repository: it is derived from controlled-access
 patient data. Build an equivalent table from the atlas with `genorelay.score`, or from any
 LIANA+ rank-aggregation output, using the columns listed in the main README.
+
+## Component analysis
+
+`component_analysis.py` regenerates the component analysis of the manuscript (Table 7 and
+Supplementary Table 3) from the same route table: 200 random five-way partitions of the
+patients, seeds 0 to 199, with the spread of each statistic's ranking across the five groups.
+
+```bash
+python component_analysis.py --routes all_stromal_to_T_routes_10pct.csv.gz --out out/
+```
+
+It needs SciPy in addition to the package (`python -m pip install scipy`) and takes under a
+minute. Every setting is fixed in the script and described in its header: the group
+assignment, the two eligibility floors, the reference count, the seed of the random
+reference draws and the tie rules. On the 343-patient table it prints, for the 10 percent
+floor:
+
+| statistic | all 217 routes | 151 orderable routes |
+|---|---:|---:|
+| recurrence count | 0.0967 | 0.0902 |
+| raw specificity score | 0.0811 | 0.1274 |
+| placement within the patient | 0.0955 | 0.1127 |
+| matched placement, continuous | 0.1106 | 0.1377 |
+| random-reference placement, continuous | 0.1159 | 0.1350 |
+| support rate, matched references | 0.1404 | 0.1582 |
+| support rate, random references | 0.1310 | 0.1758 |
+
+The matched placement has the smaller spread of the two reference statistics in 91 percent
+of partitions at the 10 percent floor and in 96 percent at the 25 percent floor. Top-ten
+overlap between groups is 78.8 percent for the raw score and 82.7 percent for placement
+(90.5 and 95.6 percent at the 25 percent floor).
+

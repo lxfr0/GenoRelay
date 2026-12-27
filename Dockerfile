@@ -1,7 +1,7 @@
 # Dockerfile
 #
 # Purpose : run GenoRelay with nothing installed but Docker. The image installs the
-#           package and runs the 50 tests while it builds, so a successful build is itself
+#           package and runs the tests while it builds, so a successful build is itself
 #           a check that the tool works on that machine.
 # Inputs  : this repository as the build context.
 # Outputs : an image whose entry point is the genorelay command, carrying the example

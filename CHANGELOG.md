@@ -6,7 +6,21 @@ Zenodo archive.*
 
 ## 0.3.2 - 2026-12-27
 
-External validation plans, and corrections to the documentation. No change to the method.
+External validation plans, two corrections to the package, and corrections to the
+documentation. No change to the method or to any number in the manuscript.
+
+### Fixed
+
+- `compare_pairs` computed its sign test over all paired patients, so patients in which the
+  two routes were tied counted against the first route, and a comparison tied in every
+  patient returned a small p-value. The test now uses wins and losses only; ties are
+  counted and reported (`patients_tied`, with the new `patients_b_more_distinctive` and
+  `informative_pairs`), and a comparison with no informative pair returns no p-value.
+  Comparisons without ties are unchanged.
+- `score_patient` returned two `ligand` and two `receptor` columns when LIANA+ reported
+  both the complex and the bare symbol, as LIANA+ 2.1.2 does. It now uses the same
+  conversion as `load_routes`: the complex is the route's identity and the bare symbol is
+  kept as `ligand_member` / `receptor_member`.
 
 ### Added
 
@@ -16,6 +30,13 @@ External validation plans, and corrections to the documentation. No change to th
   analysis code in `code/`. Plans and code were hashed together at 2026-12-27T09:08:40Z,
   before any score existed in those patients; `sha256sum -c PLAN.sha256` verifies all five
   files.
+
+- `validation/component_analysis.py`: regenerates the component analysis of the manuscript
+  (200 random five-way partitions of the 343 patients) with every setting and seed fixed in
+  the script.
+- Eight tests: tied and partly tied comparisons in both directions, the three forms of
+  complex and bare symbol input, and the scoring wrapper against a stand-in and against a
+  real LIANA+ run. 58 tests in all.
 
 ### Changed
 

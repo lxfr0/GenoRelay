@@ -26,12 +26,12 @@ metadata, are described in `examples/README.md` and below.
 | `src/genorelay/placement.py` | **The core measure.** Where a route sits among the other routes of the same patient. |
 | `src/genorelay/reference.py` | **The control.** The 20 expression-matched reference routes a route is judged against. |
 | `src/genorelay/rank.py` | Builds the decision table: recurrence, distinctiveness and matched support side by side. |
-| `src/genorelay/compare.py` | Paired within-patient comparison of two routes, with a sign test and a Wilson interval. |
+| `src/genorelay/compare.py` | Paired within-patient comparison of two routes, with a sign test over wins and losses (ties counted and left out) and a Wilson interval. |
 | `src/genorelay/cli.py` | The `genorelay rank` and `genorelay compare` commands. |
 | `src/genorelay/score.py` | Optional. Builds a route table from an AnnData with LIANA+. Not imported by the rest. |
-| `tests/` | 50 tests, one file per module. `test_rank.py` holds the one that matters most: a patient where no fair comparison exists is *unknown*, never a failure. |
+| `tests/` | 58 tests, one file per module. `test_rank.py` holds the one that matters most: a patient where no fair comparison exists is *unknown*, never a failure. |
 | `examples/` | A 30-patient synthetic cohort with a planted answer, the script that builds it, and the quickstart notebook. See `examples/README.md`. |
-| `validation/` | Re-runs thirteen of the manuscript's headline numbers against the raw route table and fails if any has moved. |
+| `validation/` | Re-runs thirteen of the manuscript's headline numbers against the raw route table and fails if any has moved, and regenerates the component analysis (200 random partitions). |
 | `plans/` | The analysis plans, each written before its data was opened, with their timestamps and the SHA-256 digests printed in the manuscript. The two external validation plans are hashed together with their analysis code. |
 | `Dockerfile` | Run it with nothing installed. The build runs the tests. |
 | `.github/workflows/ci.yml` | Tests on Python 3.10 and 3.12, plus the Docker build, on every push. |
@@ -188,8 +188,9 @@ question that these outputs do not answer.
 
 `plans/` holds the analysis plans that governed the published runs, each with the UTC timestamp
 taken **before** the data it governs were opened, and SHA-256 digests where offered. Check one with
-`cd plans/external_validation_2026-12-27 && sha256sum -c PLAN.sha256`. `plans/README.md` lists every plan and its digest. One plan returned an
-inconclusive primary endpoint; it is kept as written.
+`cd plans/external_validation_2026-12-27 && sha256sum -c PLAN.sha256`. `plans/README.md` lists every plan and its digest. Two plans returned an
+inconclusive primary endpoint, the CD8 plan and the breast plan's comparison of placement with the raw
+score; both are kept as written.
 
 `validation/reproduce_german_cohort.py` recomputes, from raw route tables, all thirteen headline
 numbers of the 343-patient replication, and exits non-zero if any of them has moved.
@@ -200,7 +201,7 @@ numbers of the 343-patient replication, and exits non-zero if any of them has mo
 git clone https://github.com/lxfr0/GenoRelay
 cd GenoRelay
 pip install -e ".[test]"
-pytest            # 50 tests
+pytest            # 58 tests
 ```
 
 ## Software details

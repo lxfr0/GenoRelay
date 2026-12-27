@@ -3,13 +3,14 @@
 Purpose
     Checks that a bad table is rejected with a message that names the problem, and that
     LIANA+ column names and complex columns are handled, including the case where two
-    receptor complexes share a member and would otherwise collide into one route.
+    receptor complexes share a member and would otherwise collide into one route, and the
+    three input forms: bare symbols only, complex columns only, and both.
 
 Inputs
     Frames built in the test file.
 
 Outputs
-    pytest results. 7 tests.
+    pytest results. 9 tests.
 
 Part of GenoRelay, https://github.com/lxfr0/GenoRelay
 Author: Alexander Rahman. Licence: MIT.
@@ -18,7 +19,7 @@ Author: Alexander Rahman. Licence: MIT.
 import pandas as pd
 import pytest
 
-from genorelay.io import prepare_routes, route_key
+from genorelay.io import prepare_routes, resolve_complex_columns, route_key
 
 
 def _frame(**overrides):
@@ -93,3 +94,21 @@ def test_bare_symbols_are_used_when_no_complex_column_exists():
     out = prepare_routes(_frame())
     assert out["route"].tolist() == ["CXCL12_CXCR4"]
     assert "receptor_member" not in out.columns
+
+
+def test_complex_columns_alone_are_renamed():
+    frame = _frame().rename(columns={"ligand": "ligand_complex", "receptor": "receptor_complex"})
+    out = prepare_routes(frame)
+    assert out["route"].tolist() == ["CXCL12_CXCR4"]
+    assert "ligand_complex" not in out.columns and "receptor_member" not in out.columns
+
+
+def test_complex_conversion_is_safe_to_apply_twice():
+    frame = _frame()
+    frame["ligand_complex"] = ["CXCL12"]
+    frame["receptor_complex"] = ["ACKR3_CXCR4"]
+    once = resolve_complex_columns(frame)
+    twice = resolve_complex_columns(once)
+    assert list(once.columns) == list(twice.columns)
+    assert not once.columns.duplicated().any()
+    assert prepare_routes(once)["route"].tolist() == ["CXCL12_ACKR3_CXCR4"]

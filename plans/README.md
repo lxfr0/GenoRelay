@@ -4,8 +4,9 @@
 printed in the manuscript can be checked with `sha256sum -c PLAN.sha256`.*
 *Author: Alexander Rahman. Licence: MIT.*
 
-Each directory holds one analysis plan exactly as it was written **before** the data it governs
-were opened, together with its UTC timestamp and, where one is offered, its SHA-256 digest.
+Each directory holds one analysis plan, written **before** the data it governs were opened,
+together with its UTC timestamp and, where one is offered, its SHA-256 digest. A plan that carries
+a digest is exactly as it was written.
 
 | Directory | Analysis | Digest taken |
 |---|---|---|
