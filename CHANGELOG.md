@@ -4,9 +4,18 @@
 Zenodo archive.*
 *Author: Alexander Rahman. Licence: MIT.*
 
-## Unreleased
+## 0.3.3 - 2026-12-28
+
+Adds the archived per-donor tables of the discovery panel, so every value the manuscript
+quotes has a table behind it in this repository. No change to the method or to any number.
 
 ### Added
+
+- `discovery_panel/`: the archived per-donor results of the 49-donor discovery panel across
+  8 lung adenocarcinoma cohorts, with the cohort accessions and
+  `verify_discovery_panel.py`, which recomputes the values the manuscript quotes from the
+  tables using the standard library alone. These are archived outputs; `genorelay` does not
+  regenerate them.
 
 - `plans/external_validation_2026-12-27/code/prepare_lung.py`: rebuilds the two-study lung input of the
   external validation from the public atlas file, with checks on the file version and on the
