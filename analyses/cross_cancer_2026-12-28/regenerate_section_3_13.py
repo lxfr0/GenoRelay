@@ -20,6 +20,7 @@ NAMED = {
     "Ovarian validation": ["CD24_SIGLEC10", "ADAM10_CD44"],
     "Ovarian extension": ["CD24_SIGLEC10", "ADAM10_CD44"],
     "Pancreas by region": ["CXCL12_CXCR4"],
+    "Breast": ["CD86_CTLA4", "APP_CD74"],
 }
 
 
@@ -140,7 +141,7 @@ def main():
     print()
     print("Table 9, between-study consistency")
     print("panel                patients studies routes  placement  aggregate  probability")
-    for panel in ["Lung", "Head and neck", "Ovarian validation"]:
+    for panel in ["Lung", "Breast", "Head and neck", "Ovarian validation"]:
         pats = panels[panel]
         studies = sorted(set(study[panel].values()))
         detect = defaultdict(int)
@@ -195,7 +196,7 @@ def main():
                  sum(ranges["aggregate"]) / len(ranges["aggregate"]),
                  sum(ranges["probability"]) / len(ranges["probability"])))
     print()
-    print("Breast is in Supplementary Data Sheet 4; colorectal and pancreatic hold one study each.")
+    print("Colorectal and pancreatic carcinoma hold one study each and cannot enter this table.")
 
 
 if __name__ == "__main__":

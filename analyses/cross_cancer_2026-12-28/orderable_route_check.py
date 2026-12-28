@@ -8,7 +8,7 @@ from regenerate_section_3_13 import read, placements, median
 panels, study = read()
 FLOOR = 0.10
 
-for panel in ["Lung", "Head and neck", "Ovarian validation"]:
+for panel in ["Lung", "Breast", "Head and neck", "Ovarian validation"]:
     pats = panels[panel]
     studies = sorted(set(study[panel].values()))
     detect = defaultdict(int)

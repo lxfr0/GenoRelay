@@ -1,5 +1,11 @@
 Supplementary Data Sheet 6: Data_Sheet_6_cross_cancer_scores.csv.gz
 
+Breast: 104 patients, 621 routes, 262 eligible at >= 11 patients, 13150 rows
+   CD86_CTLA4     detected 100  median placement 0.0058  rank: placement   2, raw   2, probability  26 of 262   top 5%: placement 85, probability 7 of 100   P = 3.1e-94
+      zero probability in 21 of 100 detections
+   APP_CD74       detected  77  median placement 0.8267  rank: placement 219, raw 179, probability  42 of 262   top 5%: placement 0, probability 1 of 77
+      zero probability in 39 of 77 detections
+
 Colorectal: 61 patients, 373 routes, 231 eligible at >= 7 patients, 8731 rows
    CD86_CTLA4     detected  61  median placement 0.0147  rank: placement   1, raw   1, probability  18 of 231   top 5%: placement 40, probability 4 of 61   P = 3.9e-37
       zero probability in 8 of 61 detections
@@ -60,7 +66,8 @@ Ovarian validation at a 50% detection floor: 437 eligible, CD24_SIGLEC10 rank: p
 Table 9, between-study consistency
 panel                patients studies routes  placement  aggregate  probability
 Lung                       34       5     81     0.307      0.299        0.378
+Breast                    104       6    125     0.208      0.217        0.365
 Head and neck              40       5    111     0.316      0.316        0.376
 Ovarian validation         16       4    257     0.301      0.289        0.364
 
-Breast is in Supplementary Data Sheet 4; colorectal and pancreatic hold one study each.
+Colorectal and pancreatic carcinoma hold one study each and cannot enter this table.
