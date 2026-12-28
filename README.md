@@ -52,11 +52,11 @@ numbers.
 
 ```bash
 # ranking from an existing route table
-python -m pip install https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.2.zip
+python -m pip install https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.3.zip
 # also build route tables with LIANA+
-python -m pip install "genorelay[score] @ https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.2.zip"
+python -m pip install "genorelay[score] @ https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.3.zip"
 # also the quickstart notebook and its plot
-python -m pip install "genorelay[notebook] @ https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.2.zip"
+python -m pip install "genorelay[notebook] @ https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.3.zip"
 ```
 
 Python 3.10 or newer. The ranking half needs only numpy and pandas.
@@ -211,7 +211,7 @@ pytest            # 58 tests
 
 | | |
 |---|---|
-| DOI | 10.5281/zenodo.25655056 |
+| DOI | 10.5281/zenodo.25655056 (all versions); 10.5281/zenodo.25702055 (version 0.3.3) |
 | Project link | https://github.com/lxfr0/GenoRelay |
 | Programming language | Python, 3.10 or newer |
 | Operating system | Platform independent; tested on Linux, macOS and Windows |
