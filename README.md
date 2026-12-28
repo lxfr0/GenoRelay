@@ -32,7 +32,7 @@ metadata, are described in `examples/README.md` and below.
 | `tests/` | 58 tests, one file per module. `test_rank.py` holds the one that matters most: a patient where no fair comparison exists is *unknown*, never a failure. |
 | `examples/` | A 30-patient synthetic cohort with a planted answer, the script that builds it, and the quickstart notebook. See `examples/README.md`. |
 | `validation/` | Re-runs thirteen of the manuscript's headline numbers against the raw route table and fails if any has moved, and regenerates the component analysis (200 random partitions). |
-| `plans/` | The analysis plans, each written before its data was opened, with their timestamps and the SHA-256 digests printed in the manuscript. The two external validation plans are hashed together with their analysis code. |
+| `plans/` | The analysis plans, each recorded before the results of the analysis it governs were examined, with their timestamps and the SHA-256 digests printed in the manuscript. The two external validation plans are hashed together with their analysis code. |
 | `figures/` | The five scripts that draw the seven figures of the paper, with the tables they read. Rerunning them reproduces the published figures pixel for pixel. See `figures/README.md`. |
 | `analysis/` | The scoring runs behind the paper, archived as they were run. They read the cohort files named in the paper's data availability statement. See `analysis/README.md`. |
 | `discovery_panel/` | The archived per-donor tables of the 49-donor discovery panel, the cohort accessions, and a script that recomputes the values the paper quotes from them. See `discovery_panel/README.md`. |
@@ -190,7 +190,7 @@ question that these outputs do not answer.
 ## Reproducibility
 
 `plans/` holds the analysis plans that governed the published runs, each with the UTC timestamp
-taken **before** the data it governs were opened, and SHA-256 digests where offered. Check one with
+taken **before** the results of the analysis it governs were examined, and SHA-256 digests where offered. Check one with
 `cd plans/external_validation_2026-12-27 && sha256sum -c PLAN.sha256`. `plans/README.md` lists every plan and its digest. Two plans returned an
 inconclusive primary endpoint, the CD8 plan and the breast plan's comparison of placement with the raw
 score; both are kept as written.

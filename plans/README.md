@@ -1,10 +1,11 @@
 # Pre-specified analysis plans
 
-*The analysis plans, each written before the data it governs was opened. The SHA-256 digests
+*The analysis plans, each recorded before the results of the analysis it governs were examined. The SHA-256 digests
 printed in the manuscript can be checked with `sha256sum -c PLAN.sha256`.*
 *Author: Alexander Rahman. Licence: MIT.*
 
-Each directory holds one analysis plan, written **before** the data it governs were opened,
+Each directory holds one analysis plan, recorded **before** the results of the analysis it governs
+were examined,
 together with its UTC timestamp and, where one is offered, its SHA-256 digest. A plan that carries
 a digest is exactly as it was written.
 
