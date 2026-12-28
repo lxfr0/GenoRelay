@@ -6,10 +6,14 @@ Zenodo archive.*
 
 ## 0.3.4 - 2026-12-28
 
-Adds `analyses/cross_cancer_2026-12-28/`: the per-patient score table for eight analysis panels in
-six cancers, 61,098 rows, with the LIANA+ aggregate specificity score and the CellChat communication
-probability for each, and a script that reprints every value of Section 3.13 and Tables 9 and 10 of
-the paper from it with the standard library alone. The package itself is unchanged from 0.3.3.
+Adds `analyses/cross_cancer_2026-12-28/`: two per-patient score tables and the scripts that read
+them, each with the LIANA+ aggregate specificity score and the CellChat communication probability for
+every patient and route. `Data_Sheet_6_cross_cancer_scores.csv.gz` covers nine analysis panels in six
+cancers, 74,248 rows, and `Data_Sheet_7_six_cancer_scores.csv.gz` the six harmonised panels of Table
+9 on one common scale, 57,014 rows in six cancers from 28 studies. Between them the scripts reprint
+every value of Section 3.13 and of Tables 9 and 10 of the paper, the tie decomposition over the
+424,545 within-study route comparisons, and the orderable-route comparison, with the standard library
+alone. The package itself is unchanged from 0.3.3.
 
 ## 0.3.3 - 2026-12-28
 

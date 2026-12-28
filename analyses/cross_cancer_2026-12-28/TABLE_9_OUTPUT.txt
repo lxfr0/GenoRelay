@@ -1,0 +1,39 @@
+Data sheet: 57014 rows
+
+TABLE 9. Between-study consistency, six cancers
+Cancer             Pat  Std  Routes   Place    Aggr    Prob  Order Place_ord  Aggr_ord
+Lung                34    5      81   0.307   0.299   0.378     42     0.273     0.275
+Breast             104    6     125   0.208   0.217   0.365     81     0.195     0.198
+Head and neck       40    5     111   0.316   0.316   0.376     66     0.277     0.289
+Ovarian             16    4     257   0.301   0.289   0.364    120     0.209     0.216
+Colorectal         105    4     197   0.158   0.132   0.245    122     0.141     0.141
+Pancreatic          52    4     248   0.189   0.160   0.216    135     0.153     0.171
+
+ORDERABLE SUBSET, direction by panel
+   Lung             placement 0.273104   aggregate 0.274996   difference -0.001891
+   Breast           placement 0.194812   aggregate 0.197651   difference -0.002839
+   Head and neck    placement 0.276838   aggregate 0.288872   difference -0.012035
+   Ovarian          placement 0.209097   aggregate 0.215807   difference -0.006710
+   Colorectal       placement 0.141288   aggregate 0.141233   difference +0.000055
+   Pancreatic       placement 0.153288   aggregate 0.171274   difference -0.017986
+   placement has the smaller range in 5 of 6 panels
+
+TIE DECOMPOSITION (exploratory, made after the panels were scored)
+   within-study comparisons between shared routes : 424545
+   tied by the aggregate score                    : 44082
+   of those, separated by placement               : 37017  (84.0%)
+   ordered by the aggregate score                 : 380463
+   of those, tied by placement                    : 556  (0.15%)
+   studies in which ties fall                     : 28 of 28
+
+TABLE 10, the four-study rows of Section 3.13
+   Colorectal   CD86_CTLA4     detected 103 of 105, 250 eligible routes
+      placement 2, aggregate 2, probability 18
+      most distinctive 5 percent: placement 76 of 103, probability 11 of 103, probability exactly zero in 11
+   Pancreatic   CXCL12_CXCR4   detected 50 of 52, 358 eligible routes
+      placement 3, aggregate 4, probability 33
+      most distinctive 5 percent: placement 26 of 50, probability 6 of 50, probability exactly zero in 8
+
+PATIENTS PER STUDY, the two four-study panels (Supplementary Table 10)
+   Colorectal   Pelka 56, Lee 20, Joanito 19, Uhlitz 10  (total 105)
+   Pancreatic   Zhou 17, Werba 16, Steele 13, Chen 6  (total 52)

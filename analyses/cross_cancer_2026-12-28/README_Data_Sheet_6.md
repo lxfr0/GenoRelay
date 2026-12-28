@@ -35,3 +35,38 @@ number of routes ranked in that study; equal cohort values take the first occupi
 
 The script reproduces the lung values already printed in Table 6 and Section 3.8, 0.307 for placement,
 0.299 for the aggregate and 0.378 for the communication probability, from this sheet alone.
+
+
+---
+
+# Supplementary Data Sheet 7: the six harmonised panels of Table 9
+
+`Data_Sheet_7_six_cancer_scores.csv.gz` holds one row per patient and route for the six panels that
+Table 9 compares, 57,014 rows from 28 studies in six cancers, with the same six columns as Data Sheet
+6. Here `patient` carries the depositing study's own public sample identifier rather than an index.
+
+Panels: `Lung` (34 patients, 5 studies), `Breast` (104, 6), `Head and neck` (40, 5), `Ovarian` (16,
+4), `Colorectal` (105, 4) and `Pancreatic` (52, 4). The colorectal and pancreatic panels are patient
+sets 11 and 12 of the paper, which draw on four studies each so that both rows rest on more than one
+study; the single-study colorectal and pancreatic analyses are in Data Sheet 6, under the panel names
+`Colorectal` and `Pancreas by region`, and are reported separately in the paper under their own
+mappings and their own units.
+
+## Reproducing Table 9, the tie decomposition and the new Table 10 rows
+
+    python3 regenerate_table_9.py
+
+No arguments, no third-party packages, a few seconds. It prints all thirty-six values of Table 9, the
+direction on the orderable subset for each panel, the tie decomposition behind Section 3.13, the two
+four-study rows of Table 10 and the per-study patient counts of Supplementary Table 10.
+`TABLE_9_OUTPUT.txt` is its output as of the submitted version. As a check on the convention it
+reproduces the lung values already printed in Table 6, 0.307, 0.299 and 0.378.
+
+Two conventions matter when reading the script. The between-study quantile is `rank / k` over the
+panel-eligible routes that the study detects, as in Section 3.8, not `(rank - 1) / (k - 1)` and not
+over the shared set. The two "most distinctive 5 per cent" counts are taken over each patient's whole
+detected route list, which is what Section 2.5 defines, not over the panel-eligible subset.
+
+The breast values here are a reanalysis on the common scale of Table 9 and differ from the
+prespecified between-study endpoint of Table 8, 0.2127 for placement and 0.2247 for the aggregate
+score, which ranks each study's list in a different order and is reported unchanged there.
