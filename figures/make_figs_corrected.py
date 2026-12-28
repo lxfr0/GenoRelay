@@ -61,9 +61,9 @@ for pid, b in routes.groupby("patient"):
 blk, tgt = best[2], best[3]
 print("illustrative donor:", best[1], "routes", len(blk), "ties", best[0][0])
 
-fig = plt.figure(figsize=(7.0, 4.75))
-gs = fig.add_gridspec(1, 2, wspace=0.42, left=0.115, right=0.98, top=0.94, bottom=0.515)
-gsC = fig.add_gridspec(1, 1, left=0.06, right=0.98, top=0.355, bottom=0.03)
+fig = plt.figure(figsize=(7.0, 5.0))
+gs = fig.add_gridspec(1, 2, wspace=0.42, left=0.115, right=0.98, top=0.893, bottom=0.489)
+gsC = fig.add_gridspec(1, 1, left=0.06, right=0.98, top=0.337, bottom=0.0285)
 
 # (a) placement within one patient
 ax = fig.add_subplot(gs[0, 0]); tidy(ax, grid="y")
