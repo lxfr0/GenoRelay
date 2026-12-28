@@ -16,7 +16,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "genorelay"
-version = "0.3.3"
+version = "0.3.4"
 description = "Rank cell-to-cell signals by how often they recur across patients and how distinctive they are within each patient."
 readme = "README.md"
 license = { file = "LICENSE" }

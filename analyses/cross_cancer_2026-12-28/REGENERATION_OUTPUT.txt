@@ -1,0 +1,66 @@
+Supplementary Data Sheet 6: Data_Sheet_6_cross_cancer_scores.csv.gz
+
+Colorectal: 61 patients, 373 routes, 231 eligible at >= 7 patients, 8731 rows
+   CD86_CTLA4     detected  61  median placement 0.0147  rank: placement   1, raw   1, probability  18 of 231   top 5%: placement 40, probability 4 of 61   P = 3.9e-37
+      zero probability in 8 of 61 detections
+   APP_CD74       detected  58  median placement 0.8449  rank: placement 222, raw 159, probability  48 of 231   top 5%: placement 0, probability 0 of 58
+      zero probability in 27 of 58 detections
+   HLA-B_CD3D     detected  61  median placement 0.3662  rank: placement  77, raw  80, probability   1 of 231   top 5%: placement 0, probability 61 of 61
+      zero probability in 0 of 61 detections
+
+Colorectal (wider mapping): 61 patients, 368 routes, 229 eligible at >= 7 patients, 8587 rows
+   CD86_CTLA4     detected  61  median placement 0.0215  rank: placement   1, raw   2, probability  19 of 229   top 5%: placement 37, probability 4 of 61   P = 1.3e-32
+      zero probability in 8 of 61 detections
+   APP_CD74       detected  58  median placement 0.8432  rank: placement 219, raw 155, probability  50 of 229   top 5%: placement 0, probability 0 of 58
+      zero probability in 30 of 58 detections
+   HLA-B_CD3D     detected  61  median placement 0.3899  rank: placement  80, raw  80, probability   1 of 229   top 5%: placement 0, probability 61 of 61
+      zero probability in 0 of 61 detections
+
+Head and neck: 40 patients, 451 routes, 260 eligible at >= 4 patients, 5552 rows
+   CD86_CTLA4     detected  40  median placement 0.0000  rank: placement   1, raw   2, probability  26 of 260   top 5%: placement 39, probability 3 of 40   P = 6.9e-50
+      zero probability in 2 of 40 detections
+   APP_CD74       detected  40  median placement 0.8305  rank: placement 204, raw 181, probability  57 of 260   top 5%: placement 0, probability 1 of 40
+      zero probability in 21 of 40 detections
+   HLA-B_CD3D     detected  40  median placement 0.3919  rank: placement  90, raw  85, probability   1 of 260   top 5%: placement 1, probability 39 of 40
+      zero probability in 1 of 40 detections
+
+Lung: 34 patients, 495 routes, 253 eligible at >= 4 patients, 4713 rows
+   CD86_CTLA4     detected  34  median placement 0.0000  rank: placement   1, raw   2, probability  18 of 253   top 5%: placement 31, probability 5 of 34   P = 2.4e-37
+      zero probability in 5 of 34 detections
+   APP_CD74       detected  30  median placement 0.8483  rank: placement 242, raw 187, probability  44 of 253   top 5%: placement 0, probability 0 of 30
+      zero probability in 10 of 30 detections
+   HLA-B_CD3D     detected  16  median placement 0.3369  rank: placement  89, raw  83, probability   1 of 253   top 5%: placement 0, probability 16 of 16
+      zero probability in 0 of 16 detections
+
+Ovarian discovery: 30 patients, 855 routes, 661 eligible at >= 3 patients, 10627 rows
+   CD24_SIGLEC10  detected  29  median placement 0.0067  rank: placement   3, raw   2, probability  81 of 661   top 5%: placement 26, probability 0 of 29   P = 4.7e-31
+      zero probability in 3 of 29 detections
+   ADAM10_CD44    detected  30  median placement 0.4801  rank: placement 294, raw 276, probability 104 of 661   top 5%: placement 0, probability 1 of 30
+      zero probability in 11 of 30 detections
+
+Ovarian extension: 10 patients, 687 routes, 687 eligible at >= 1 patients, 3217 rows
+   CD24_SIGLEC10  detected   3  median placement 0.0027  rank: placement   2, raw   2, probability 320 of 687   top 5%: placement 2, probability 0 of 3   P = 0.0073
+      zero probability in 3 of 3 detections
+   ADAM10_CD44    detected  10  median placement 0.3315  rank: placement 184, raw 181, probability  40 of 687   top 5%: placement 0, probability 0 of 10
+      zero probability in 1 of 10 detections
+
+Ovarian validation: 16 patients, 991 routes, 788 eligible at >= 2 patients, 7217 rows
+   CD24_SIGLEC10  detected  14  median placement 0.0291  rank: placement   5, raw   4, probability 113 of 788   top 5%: placement 12, probability 0 of 14   P = 2e-14
+      zero probability in 3 of 14 detections
+   ADAM10_CD44    detected  16  median placement 0.4247  rank: placement 294, raw 287, probability  74 of 788   top 5%: placement 0, probability 0 of 16
+      zero probability in 0 of 16 detections
+
+Pancreas by region: 58 patients, 563 routes, 328 eligible at >= 6 patients, 12454 rows
+   CXCL12_CXCR4   detected  55  median placement 0.0628  rank: placement   5, raw   5, probability  22 of 328   top 5%: placement 24, probability 14 of 55
+      zero probability in 7 of 55 detections
+
+Ovarian discovery at a 50% detection floor: 343 eligible, CD24_SIGLEC10 rank: placement 2, raw 1, probability 76
+Ovarian validation at a 50% detection floor: 437 eligible, CD24_SIGLEC10 rank: placement 3, raw 3, probability 101
+
+Table 9, between-study consistency
+panel                patients studies routes  placement  aggregate  probability
+Lung                       34       5     81     0.307      0.299        0.378
+Head and neck              40       5    111     0.316      0.316        0.376
+Ovarian validation         16       4    257     0.301      0.289        0.364
+
+Breast is in Supplementary Data Sheet 4; colorectal and pancreatic hold one study each.

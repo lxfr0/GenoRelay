@@ -4,6 +4,13 @@
 Zenodo archive.*
 *Author: Alexander Rahman. Licence: MIT.*
 
+## 0.3.4 - 2026-12-28
+
+Adds `analyses/cross_cancer_2026-12-28/`: the per-patient score table for eight analysis panels in
+six cancers, 61,098 rows, with the LIANA+ aggregate specificity score and the CellChat communication
+probability for each, and a script that reprints every value of Section 3.13 and Tables 9 and 10 of
+the paper from it with the standard library alone. The package itself is unchanged from 0.3.3.
+
 ## 0.3.3 - 2026-12-28
 
 Adds the figure scripts, the scoring scripts and the archived per-donor tables of the discovery
