@@ -1,0 +1,15 @@
+Lung: 81 shared routes, 39 at the raw ceiling in at least one study, 42 orderable
+   all shared     placement 0.307   aggregate 0.299
+   orderable only placement 0.273   aggregate 0.275
+   at the ceiling placement 0.344   aggregate 0.325
+
+Head and neck: 111 shared routes, 45 at the raw ceiling in at least one study, 66 orderable
+   all shared     placement 0.316   aggregate 0.316
+   orderable only placement 0.277   aggregate 0.289
+   at the ceiling placement 0.374   aggregate 0.356
+
+Ovarian validation: 257 shared routes, 137 at the raw ceiling in at least one study, 120 orderable
+   all shared     placement 0.301   aggregate 0.289
+   orderable only placement 0.209   aggregate 0.216
+   at the ceiling placement 0.382   aggregate 0.353
+

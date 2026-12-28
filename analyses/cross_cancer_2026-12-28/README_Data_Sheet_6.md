@@ -34,3 +34,8 @@ number of routes ranked in that study; equal cohort values take the first occupi
 
 The script reproduces the lung values already printed in Table 6 and Section 3.8, 0.307 for placement,
 0.299 for the aggregate and 0.378 for the communication probability, from this sheet alone.
+
+`orderable_route_check.py` prints the last three columns of Table 9: it counts, in each panel, the
+shared routes that the aggregate score places at the least specific value it assigns in any study of
+that panel, and repeats the between-study comparison over the remaining routes. Its output as of the
+submitted version is `ORDERABLE_OUTPUT.txt`.
