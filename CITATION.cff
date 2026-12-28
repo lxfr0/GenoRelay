@@ -14,6 +14,7 @@ title: "GenoRelay"
 abstract: "Scores cell-cell signalling routes by within-patient distinctiveness against expression-matched reference routes."
 type: software
 version: "0.3.4"
+date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/lxfr0/GenoRelay"
 doi: "10.5281/zenodo.25655056"

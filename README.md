@@ -221,6 +221,7 @@ pytest            # 58 tests
 |---|---|
 | DOI | 10.5281/zenodo.25655056 (all versions); 10.5281/zenodo.25710843 (version 0.3.4) |
 | Project link | https://github.com/lxfr0/GenoRelay |
+| Package index | https://pypi.org/project/genorelay/ |
 | Programming language | Python, 3.10 or newer |
 | Operating system | Platform independent; tested on Linux, macOS and Windows |
 | Dependencies | numpy >= 1.24, pandas >= 2.0; LIANA+, anndata, scipy and h5py only for the optional `score` extra |
