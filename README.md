@@ -50,13 +50,21 @@ numbers.
 
 ## Install
 
+From PyPI:
+
 ```bash
 # ranking from an existing route table
-python -m pip install https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.3.zip
+python -m pip install genorelay
 # also build route tables with LIANA+
-python -m pip install "genorelay[score] @ https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.3.zip"
+python -m pip install "genorelay[score]"
 # also the quickstart notebook and its plot
-python -m pip install "genorelay[notebook] @ https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.3.zip"
+python -m pip install "genorelay[notebook]"
+```
+
+To pin the exact revision a paper cites, install from its release tag instead:
+
+```bash
+python -m pip install https://github.com/lxfr0/GenoRelay/archive/refs/tags/v0.3.4.zip
 ```
 
 Python 3.10 or newer. The ranking half needs only numpy and pandas.

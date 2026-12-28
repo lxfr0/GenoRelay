@@ -15,6 +15,9 @@ every value of Section 3.13 and of Tables 9 and 10 of the paper, the tie decompo
 424,545 within-study route comparisons, and the orderable-route comparison, with the standard library
 alone. The package itself is unchanged from 0.3.3.
 
+This is the first release on PyPI: `pip install genorelay`. A workflow builds the wheel and the
+source distribution and uploads them through PyPI Trusted Publishing when a release is published.
+
 ## 0.3.3 - 2026-12-28
 
 Adds the figure scripts, the scoring scripts and the archived per-donor tables of the discovery
