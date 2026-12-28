@@ -6,11 +6,16 @@ Zenodo archive.*
 
 ## 0.3.3 - 2026-12-28
 
-Adds the archived per-donor tables of the discovery panel, so every value the manuscript
-quotes has a table behind it in this repository. No change to the method or to any number.
+Adds the figure scripts, the scoring scripts and the archived per-donor tables of the discovery
+panel, so every figure of the paper can be redrawn here and every value it quotes has a table
+behind it. No change to the method or to any number.
 
 ### Added
 
+- `figures/`: the five scripts that draw the seven figures of the paper, with the tables they
+  read. Rerunning them reproduces the published figures pixel for pixel.
+- `analysis/`: the scoring runs behind the paper, archived as they were run, with the cohort files
+  they need named in the paper's data availability statement.
 - `discovery_panel/`: the archived per-donor results of the 49-donor discovery panel across
   8 lung adenocarcinoma cohorts, with the cohort accessions and
   `verify_discovery_panel.py`, which recomputes the values the manuscript quotes from the
